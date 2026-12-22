@@ -5,13 +5,13 @@ couleur qui tourbillonne. C'est agréable, c'est apaisant, et ça peut aussi
 n'être qu'amusant — sans publicité, sans score, et sans rien demander en
 retour.
 
-→ <https://julienverstraet.github.io/calmon/>
+→ <https://suite-compass.github.io/calmon/>
 
 Quatrième application de la suite **Com'Pass**, après
-[Pictool](https://julienverstraet.github.io/pictool/) (fabriquer et imprimer
-des supports visuels), [Com'On](https://julienverstraet.github.io/comon/)
+[Pictool](https://suite-compass.github.io/pictool/) (fabriquer et imprimer
+des supports visuels), [Com'On](https://suite-compass.github.io/comon/)
 (parler avec des pictogrammes) et
-[Time'On](https://julienverstraet.github.io/timeon/) (montrer le temps qui
+[Time'On](https://suite-compass.github.io/timeon/) (montrer le temps qui
 reste).
 
 > Calm'On est **un outil parmi d'autres, et non un remplacement des supports
