@@ -57,8 +57,14 @@ Dans les cinq, sans exception :
   s'arrête jamais tout seul ;
 - **aucune consigne.** Le jouet ne demande rien ; il répond.
 
-À l'ouverture, on arrive **directement dans le dernier jouet utilisé** : en
-moment de crise, personne ne navigue dans un menu. Le sélecteur reste au même
+**Calm'On s'ouvre sur un menu** : une carte par jeu, avec une image et une phrase.
+Les images sont dessinées par les jeux et suivent la teinte choisie. Le logo
+Calm'On ramène au menu à tout moment. Le jeu en cours est mis en pause et reprend
+où on l'a laissé.
+
+Mais en moment de crise, personne ne navigue dans un menu. Dans **Réglages**,
+**À l'ouverture** permet d'arriver **directement dans le dernier jeu**, et une
+adresse comme `?jeu=bulles` ouvre celui qu'elle nomme. Le sélecteur reste au même
 endroit dans les cinq jeux, loin de la zone de jeu.
 
 ## Les réglages
@@ -84,6 +90,7 @@ Un seul panneau commande les cinq jeux. Ouvrir les réglages met le jeu en pause
   n'emploient plus que cinq nuances de celle-là — le dessin ne change pas,
   seule la teinte change. L'aperçu dans le panneau montre le résultat avant
   de refermer.
+- **À l'ouverture** — le menu, ou le dernier jeu, sans rien à choisir.
 
 ## Sécurité sensorielle
 
@@ -180,6 +187,7 @@ Sur iPhone compatible, active « Retour tactile · Ondes » et touche directemen
 | `js/sable.js` | le sable qui tombe et s'empile |
 | `js/bulles.js` | la plaque de bulles |
 | `js/fluide.js` | la couleur qui tourbillonne |
+| `js/menu.js` | le menu d'ouverture, dont chaque jeu dessine l'image |
 | `js/app.js` | le canvas, les doigts, la boucle, et ce qui relie les jouets |
 
 Aucune étape de construction, aucun cadriciel, aucune dépendance. Du
@@ -187,7 +195,7 @@ JavaScript simple, un fichier par sujet.
 
 **Ajouter un jeu coûte un fichier.** `app.js` tient le canvas, les
 pointeurs, la boucle et le sélecteur ; un jouet se déclare dans le registre
-`Jouets` avec `creer()` et `vignette()`, et n'a rien d'autre à savoir. Le
+`Jouets` avec `creer()`, `vignette()` et `image()`, et n'a rien d'autre à savoir. Le
 contrat exact est documenté en tête de `js/app.js`.
 
 Pour essayer en local dans les mêmes conditions qu'une mise en ligne :

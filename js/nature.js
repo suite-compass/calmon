@@ -86,6 +86,16 @@
     c.restore();
   }
 
+  // L'image du menu : le même lac et les mêmes fleurs, à des places fixes.
+  function image(c,w,h,p,fleur) {
+    const couleurs=palette(p), s=Math.min(w,h);
+    if (!fleur) paysage(c,w,h,couleurs,0,p.confort);
+    const places=fleur
+      ? [[.19,.30,.17],[.44,.21,.12],[.73,.27,.19],[.34,.66,.20],[.60,.60,.13],[.86,.70,.16],[.10,.78,.11]]
+      : [[.27,.71,.25],[.70,.78,.20],[.52,.58,.12]];
+    places.forEach(([x,y,r],i)=>motif(c,fleur,x*w,y*h,r*s,couleurs,i+1,1));
+  }
+
   // Tous les doigts, la marée et les deux jeux partagent la même horloge.
   // Une place occupée reste réservée jusqu'à la fin du fondu.
   let prochain = 0;
@@ -151,6 +161,8 @@
     window.Jouets[cle]={
       cle,nom:fleur?'Jardin':'Ondes',
       description:fleur?'Touche pour faire éclore une fleur. Glisse pour tracer un jardin.':'Touche le lac pour créer des cercles. Change la hauteur de l’eau avec Marée haute.',
+      phrase:fleur?'Faire éclore des fleurs.':'Faire des ronds dans l’eau.',
+      image:(c,w,h,p)=>image(c,w,h,p,fleur),
       creer:(w,h,p)=>creer(w,h,p,fleur),
       vignette(c,w,h,p) {
         c.clearRect(0,0,w,h);

@@ -45,6 +45,7 @@
     vibration: false,    /* éteinte par défaut */
     couleurs: 'douces',
     teinte: 'toutes',
+    ouverture: 'menu',   /* ou 'jeu' : arriver directement dans le dernier */
     vitesse: 1
   };
 
@@ -76,6 +77,7 @@
     profil.son       = valide(garde.son, ['eteint', 'doux', 'moyen'], 'eteint');
     manuel.couleurs  = valide(garde.couleurs, ['douces', 'vives'], 'douces');
     profil.teinte    = valide(garde.teinte, Object.keys(FAMILLES), 'toutes');
+    profil.ouverture = valide(garde.ouverture, ['menu', 'jeu'], 'menu');
     profil.vibration = garde.vibration === true && Son.vibrationPossible();
     appliquer();
 
@@ -99,7 +101,8 @@
       son: profil.son,
       vibration: profil.vibration,
       couleurs: manuel.couleurs,
-      teinte: profil.teinte
+      teinte: profil.teinte,
+      ouverture: profil.ouverture
     });
     $('etat-profil').textContent = ok ? '' : 'Réglages temporaires. La mémoire du navigateur est indisponible.';
     return ok;
@@ -190,6 +193,7 @@
     cocher('son', profil.son);
     cocher('couleurs', profil.couleurs);
     cocher('teinte', profil.teinte);
+    cocher('ouverture', profil.ouverture);
     cocher('vibration', profil.vibration ? 'oui' : 'non');
     /* Masqué là où la vibration n'existe pas, plutôt qu'offert sans effet. */
     $('groupe-vibration').hidden = !Son.vibrationPossible();
@@ -223,6 +227,8 @@
       manuel.couleurs = cible.value;
     } else if (cible.name === 'teinte') {
       profil.teinte = cible.value;
+    } else if (cible.name === 'ouverture') {
+      profil.ouverture = cible.value;
     } else {
       return;
     }

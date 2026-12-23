@@ -29,10 +29,10 @@
      Même numéro sur la feuille de style et sur tous les scripts, en bas de
      page : à incrémenter partout d'un coup à chaque mise en ligne, comme
      dans Pictool, Com'On et Time'On. -->
-<link rel="stylesheet" href="css/app.css?v=9">
+<link rel="stylesheet" href="css/app.css?v=10">
 <link rel="stylesheet" href="suite.css?v=1">
 </head>
-<body>
+<body class="au-menu">
 <dialog class="suite-dialog" id="suite-about" aria-labelledby="suite-title">
   <div class="suite-heading"><svg class="app-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="about-g-calmon-carte" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A6E99"/><stop offset="1" stop-color="#A8C4DE"/></linearGradient></defs><g id="about-logo-calmon"><rect width="32" height="32" rx="9" fill="url(#about-g-calmon-carte)"/><circle cx="16" cy="16" r="9.3" fill="#fff"/><path d="M9.8 21.4 Q16 13.2 22.2 21.4 Z" fill="#4A6E99"/><circle cx="13.2" cy="10.4" r=".95" fill="#4A6E99"/><circle cx="16" cy="8.6" r="1.05" fill="#4A6E99"/><circle cx="18.9" cy="10.9" r=".9" fill="#4A6E99"/></g></svg><h2 id="suite-title">Calm’On</h2><button class="suite-close" type="button" aria-label="Fermer" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
   <p>Choisis un jeu sensoriel et touche l’écran pour faire bouger le sable, les bulles, le fluide, les ondes ou les fleurs. Il n’y a ni score ni limite de temps.</p>
@@ -42,7 +42,7 @@
 <!-- ===== En-tête : tout ce qui s'adresse à celui qui prépare, en haut, en
      retrait de la zone du pouce. Le jouet, lui, occupe tout le reste. ===== -->
 <header class="entete suite-bar">
-  <div class="suite-name"><svg class="app-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="g-calmon-carte" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A6E99"/><stop offset="1" stop-color="#A8C4DE"/></linearGradient></defs><g id="logo-calmon"><rect width="32" height="32" rx="9" fill="url(#g-calmon-carte)"/><circle cx="16" cy="16" r="9.3" fill="#fff"/><path d="M9.8 21.4 Q16 13.2 22.2 21.4 Z" fill="#4A6E99"/><circle cx="13.2" cy="10.4" r=".95" fill="#4A6E99"/><circle cx="16" cy="8.6" r="1.05" fill="#4A6E99"/><circle cx="18.9" cy="10.9" r=".9" fill="#4A6E99"/></g></svg><span>Calm’On</span></div>
+  <div class="suite-name"><button type="button" id="btn-logo" aria-label="Calm’On, revenir au menu" title="Revenir au menu"><svg class="app-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="g-calmon-carte" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A6E99"/><stop offset="1" stop-color="#A8C4DE"/></linearGradient></defs><g id="logo-calmon"><rect width="32" height="32" rx="9" fill="url(#g-calmon-carte)"/><circle cx="16" cy="16" r="9.3" fill="#fff"/><path d="M9.8 21.4 Q16 13.2 22.2 21.4 Z" fill="#4A6E99"/><circle cx="13.2" cy="10.4" r=".95" fill="#4A6E99"/><circle cx="16" cy="8.6" r="1.05" fill="#4A6E99"/><circle cx="18.9" cy="10.9" r=".9" fill="#4A6E99"/></g></svg><span>Calm’On</span></button></div>
 
   <!-- Com'Pass : l'accueil de la suite, d'où l'on atteint aussi les trois
        autres applications. Le title dit où le lien emmène. -->
@@ -98,7 +98,14 @@
      téléchargée. ===== -->
 <nav class="jouets" id="jouets" aria-label="Choisir un jouet"></nav>
 
-<main class="scene">
+<!-- ===== Le menu =====
+     Une carte par jeu, écrite par menu.js et peinte par chaque jeu. ===== -->
+<main id="menu" aria-labelledby="titre-menu">
+  <h2 id="titre-menu" tabindex="-1">Que veux-tu faire ?</h2>
+  <ul class="menu-cartes" id="menu-cartes"></ul>
+</main>
+
+<main class="scene" id="scene" hidden>
   <!-- Un canvas n'est pas lisible par un lecteur d'écran, et il n'y a rien à
        y lire. On lui donne un nom qui décrit ce que c'est, et on ne prétend
        pas le rendre navigable. Le nom est mis à jour à chaque changement de
@@ -256,6 +263,21 @@
       </p>
     </fieldset>
 
+    <fieldset class="groupe">
+      <legend>À l’ouverture</legend>
+      <div class="segments" id="seg-ouverture">
+        <label><input type="radio" name="ouverture" value="menu"><span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>le menu</span></label>
+        <label><input type="radio" name="ouverture" value="jeu"><span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M8 5l12 7-12 7z" fill="currentColor"/>
+          </svg>le dernier jeu</span></label>
+      </div>
+      <p class="aide">« Le dernier jeu » s’ouvre directement, sans rien à choisir. Touche le logo Calm’On pour revenir au menu.</p>
+    </fieldset>
+
     <button class="btn" type="button" id="verrouiller">Verrouiller les réglages</button>
     <p class="aide">Le verrouillage empêche les changements accidentels de réglages et de thème. Les cinq jeux restent accessibles.</p>
     <p class="note">Le confort visuel ne garantit pas l’absence de risque en cas de photosensibilité.</p>
@@ -265,12 +287,13 @@
 
 <script src="js/memoire.js?v=9"></script>
 <script src="js/son.js?v=9"></script>
-<script src="js/profil.js?v=9"></script>
-<script src="js/sable.js?v=9"></script>
-<script src="js/bulles.js?v=9"></script>
-<script src="js/fluide.js?v=9"></script>
-<script src="js/nature.js?v=9"></script>
-<script src="js/app.js?v=10"></script>
+<script src="js/profil.js?v=10"></script>
+<script src="js/sable.js?v=10"></script>
+<script src="js/bulles.js?v=10"></script>
+<script src="js/fluide.js?v=10"></script>
+<script src="js/nature.js?v=10"></script>
+<script src="js/menu.js?v=1"></script>
+<script src="js/app.js?v=11"></script>
 <script>
 (function () {
   const panel = document.getElementById('suite-about');

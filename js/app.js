@@ -1,7 +1,8 @@
 /* app.js — le canvas, les doigts, la boucle, et ce qui relie les cinq jeux.
 
-   Il n'y a pas d'écran de choix : à l'ouverture, on arrive directement dans le
-   dernier jouet utilisé. En moment de crise, personne ne navigue dans un menu.
+   À l'ouverture, on arrive sur le menu (menu.js) : une carte par jeu. Mais en
+   moment de crise, personne ne navigue dans un menu : le réglage « À
+   l'ouverture » permet d'arriver directement dans le dernier jeu utilisé.
 
    Tout ce qui est commun est ici, et chaque jouet n'a donc à s'occuper que de
    sa matière. C'est ce qui fait qu'un autre jeu ne coûtera qu'un
@@ -13,7 +14,9 @@
 
      nom          le libellé du sélecteur
      description  le nom accessible du canvas
+     phrase       ce qu'on y fait, en quelques mots, sur la carte du menu
      vignette(ctx, l, h, profil)     dessine la vignette du sélecteur
+     image(ctx, l, h, profil)        dessine l'image de la carte du menu
      creer(l, h, profil)             -> une instance, qui expose :
          redimensionner(l, h)        le canvas a changé de taille
          pas(dt, pointeurs, l, h)    avance la simulation d'un temps dt
@@ -32,8 +35,8 @@
 
   function $(id) { return document.getElementById(id); }
 
-  /* L'ordre du sélecteur, et il ne change jamais : même geste à chaque fois.
-     Le sable d'abord — c'est là qu'on arrive à la toute première visite. */
+  /* L'ordre du menu et du sélecteur, et il ne change jamais : même geste à
+     chaque fois. */
   var ORDRE = ['sable', 'bulles', 'fluide', 'ondes', 'jardin'];
 
   var toile, ctx, scene;
@@ -49,7 +52,7 @@
   var boite = { left: 0, top: 0, width: 1, height: 1 };
   var echelle = 1;
   var animation = 0, dernierTemps = 0;
-  var enPause = false, fondu = null;
+  var enPause = false, auMenu = false, fondu = null;
 
   /* ============ Le canvas ============ */
 
@@ -65,6 +68,9 @@
   }
 
   function ajuster() {
+    /* Sur le menu, la scène est cachée et n'a plus de taille : la mesurer
+       viderait le jeu qu'on veut retrouver en revenant. */
+    if (auMenu) return;
     mesurer();
     echelle = ratio();
     var l = Math.max(1, Math.round(boite.width * echelle));
@@ -182,10 +188,39 @@
     }
   }
 
+  /* Tout ce qui tient le jeu en pause : l'onglet caché, le menu, un panneau. */
+  function enRetrait() {
+    return document.hidden || auMenu || $('panneau-profil').open || $('suite-about').open;
+  }
+
+  /* ============ Le menu ============ */
+
+  /* Le jeu quitté est mis en pause et caché, pas détruit : en touchant sa
+     carte, on retrouve son tas de sable ou sa plaque. */
+  function versMenu() {
+    auMenu = true;
+    pause(true);
+  }
+
+  function entrer(cle) {
+    var parCarte = auMenu;
+    Menu.fermer();
+    auMenu = false;
+    ajuster();
+    /* Des couleurs changées depuis le menu : le jeu est refait avec. */
+    choisir(cle, Profil.signatureCouleurs() !== couleursDuJouet);
+    /* À l'ouverture de la page, personne n'a encore rien touché : ni son à
+       réveiller, ni bouton à désigner. */
+    if (!parCarte) { lancerBoucle(); return; }
+    pause(enRetrait());
+    var bouton = document.querySelector('.jouet[aria-pressed="true"]');
+    if (bouton) bouton.focus({ preventScroll: true });
+  }
+
   /* ============ Les jouets ============ */
 
   function choisir(cle, forcer) {
-    if (!Jouets[cle]) cle = ORDRE[0];
+    if (ORDRE.indexOf(cle) < 0) cle = ORDRE[0];
     if (cle === cleCourante && !forcer) return;
 
     // À chaque changement, une nouvelle scène entre progressivement.
@@ -280,6 +315,7 @@
   function dessinerVignettes() {
     peindre(document.querySelectorAll('.jouet canvas'), 44);
     peindre(document.querySelectorAll('#apercu-teinte canvas'), 46);
+    if (Menu.ouvert()) Menu.peindre();
     couleursAffichees = Profil.signatureCouleurs();
   }
 
@@ -361,10 +397,15 @@
       instance.maree(this.checked);
       Son.vibrer(12);
     });
+    Menu.brancher(ORDRE, entrer, versMenu);
     construireSelecteur();
 
-    /* À la toute première visite, on arrive dans le sable. */
-    choisir(Memoire.lire('jouet', ORDRE[0]), true);
+    /* Une adresse comme ?jeu=bulles, ou le dernier jeu si on l'a demandé dans
+       les réglages. Sinon, le menu. */
+    var demande = new URLSearchParams(global.location.search).get('jeu');
+    if (ORDRE.indexOf(demande) >= 0) entrer(demande);
+    else if (profil.ouverture === 'jeu') entrer(Memoire.lire('jouet', ORDRE[0]));
+    else { versMenu(); Menu.montrer(); }
 
     toile.addEventListener('pointerdown', surAppui);
     toile.addEventListener('pointermove', surMouvement);
@@ -414,7 +455,7 @@
     planifier();
 
     document.addEventListener('visibilitychange', function () {
-      pause(document.hidden || panneau.open || $('suite-about').open);
+      pause(enRetrait());
     });
 
     var prochainTheme = 0;
@@ -441,7 +482,7 @@
        des réglages d'une main pendant qu'on joue de l'autre. */
     var panneau = $('panneau-profil');
     $('suite-about').addEventListener('suite-open', function () { pause(true); });
-    $('suite-about').addEventListener('close', function () { pause(document.hidden || panneau.open); });
+    $('suite-about').addEventListener('close', function () { pause(enRetrait()); });
     $('btn-profil').addEventListener('click', function () {
       pause(true);
       Profil.ouvrir();
@@ -450,12 +491,13 @@
       /* Les couleurs sont cuites dans les palettes et les vignettes des
          jouets : si elles ont changé, le jouet est refait. Le reste —
          l'intensité surtout — est lu à chaque image, donc s'applique sans
-         rien refaire. */
-      if (Profil.signatureCouleurs() !== couleursDuJouet) {
+         rien refaire. Sur le menu, il n'y a rien à refaire non plus : le jeu
+         le sera en y entrant. */
+      if (!auMenu && Profil.signatureCouleurs() !== couleursDuJouet) {
         dessinerVignettes();
         choisir(cleCourante, true);
       }
-      pause(false);
+      pause(enRetrait());
     });
 
     Profil.brancher(function () {
@@ -464,8 +506,6 @@
          et non à la fermeture : c'est lui qui dit à quoi on s'engage. */
       if (Profil.signatureCouleurs() !== couleursAffichees) dessinerVignettes();
     });
-
-    lancerBoucle();
   }
 
   if (document.readyState === 'loading') {

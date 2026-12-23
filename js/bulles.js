@@ -39,6 +39,25 @@
                           CARACTERE[profil.couleurs] || CARACTERE.douces);
   }
 
+  /* Une bulle, en jeu comme sur l'image du menu. La lumière vient d'en haut à
+     gauche, comme sur une vraie plaque : c'est ce qui fait lire un dôme
+     plutôt qu'un disque. */
+  function dome(ctx, cx, cy, r, rgb, profil) {
+    var deg = ctx.createRadialGradient(cx - r * 0.34, cy - r * 0.38, r * 0.1, cx, cy, r);
+    const reflet = profil.confort ? 16 : 58;
+    deg.addColorStop(0, 'rgba(' + Math.min(255, rgb[0] + reflet) + ',' +
+                                  Math.min(255, rgb[1] + reflet) + ',' +
+                                  Math.min(255, rgb[2] + reflet) + ',1)');
+    deg.addColorStop(0.62, 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')');
+    deg.addColorStop(1, 'rgb(' + Math.round(rgb[0] * 0.72) + ',' +
+                                 Math.round(rgb[1] * 0.72) + ',' +
+                                 Math.round(rgb[2] * 0.72) + ')');
+    ctx.fillStyle = deg;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
   var DUREE_POP = 0.26;     /* secondes : la bulle s'affaisse, l'anneau s'ouvre */
   var DUREE_RETOUR = 0.55;  /* secondes : la bulle revient en fondu, jamais d'un coup */
   var PAUSE = 2.6;          /* secondes avant que la plaque se remplisse */
@@ -59,24 +78,7 @@
         var taille = Math.max(8, Math.ceil(rayon * 2.4));
         var cv = document.createElement('canvas');
         cv.width = taille; cv.height = taille;
-        var c2 = cv.getContext('2d');
-        var cx = taille / 2, cy = taille / 2, r = taille / 2.4;
-
-        /* La lumière vient d'en haut à gauche, comme sur une vraie plaque :
-           c'est ce qui fait lire un dôme plutôt qu'un disque. */
-        var deg = c2.createRadialGradient(cx - r * 0.34, cy - r * 0.38, r * 0.1, cx, cy, r);
-        const reflet = profil.confort ? 16 : 58;
-        deg.addColorStop(0, 'rgba(' + Math.min(255, rgb[0] + reflet) + ',' +
-                                      Math.min(255, rgb[1] + reflet) + ',' +
-                                      Math.min(255, rgb[2] + reflet) + ',1)');
-        deg.addColorStop(0.62, 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')');
-        deg.addColorStop(1, 'rgb(' + Math.round(rgb[0] * 0.72) + ',' +
-                                     Math.round(rgb[1] * 0.72) + ',' +
-                                     Math.round(rgb[2] * 0.72) + ')');
-        c2.fillStyle = deg;
-        c2.beginPath();
-        c2.arc(cx, cy, r, 0, Math.PI * 2);
-        c2.fill();
+        dome(cv.getContext('2d'), taille / 2, taille / 2, taille / 2.4, rgb, profil);
         return cv;
       });
     }
@@ -317,11 +319,36 @@
     }
   }
 
+  /* ---- L'image du menu ----
+     Un coin de plaque, les bulles telles qu'on les joue, dont quelques-unes
+     déjà éclatées sur le passage du doigt. */
+  function image(ctx, l, h, profil) {
+    var p = palette(profil), cols = 5, lignes = 4;
+    var dx = (l - 24) / cols, dy = (h - 16) / lignes, r = Math.min(dx, dy) * 0.43;
+    var eclatees = ['1,1', '2,1', '2,2', '3,2'];
+    for (var y = 0; y < lignes; y++) {
+      for (var x = 0; x < cols; x++) {
+        var cx = 12 + (x + 0.5) * dx, cy = 8 + (y + 0.5) * dy;
+        if (eclatees.indexOf(x + ',' + y) >= 0) {
+          ctx.strokeStyle = 'rgba(138, 152, 170, 0.5)';
+          ctx.lineWidth = r * 0.1;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r * 0.82, 0, Math.PI * 2);
+          ctx.stroke();
+        } else {
+          dome(ctx, cx, cy, r, p[(x + y) % p.length], profil);
+        }
+      }
+    }
+  }
+
   Jouets.bulles = {
     cle: 'bulles',
     nom: 'Bulles',
     description: 'Bulles : une plaque de bulles à éclater au passage du doigt.',
     creer: creer,
-    vignette: vignette
+    vignette: vignette,
+    phrase: 'Éclater des bulles du bout du doigt.',
+    image: image
   };
 })(window);

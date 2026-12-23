@@ -280,11 +280,38 @@
     }
   }
 
+  /* ---- L'image du menu ----
+     Deux traînées qui s'enroulent, faites comme dans le jeu : beaucoup de
+     taches molles et légères, qui s'ajoutent. */
+  function image(ctx, l, h, profil) {
+    var p = palette(profil), n = 70;
+    for (var bras = 0; bras < 2; bras++) {
+      for (var i = 0; i < n; i++) {
+        var t = i / (n - 1);
+        var a = bras * Math.PI + 0.5 + t * 4.4;
+        var d = 0.06 + t * 0.40;
+        var x = l * 0.5 + Math.cos(a) * l * d;
+        var y = h * 0.5 + Math.sin(a) * h * d;
+        var r = h * (0.10 + 0.10 * Math.sin(t * Math.PI));
+        var rgb = p[(bras * 2 + Math.floor(t * 2.99)) % p.length];
+        var base = rgb[0] + ',' + rgb[1] + ',' + rgb[2];
+        var deg = ctx.createRadialGradient(x, y, 0, x, y, r);
+        deg.addColorStop(0, 'rgba(' + base + ',.42)');
+        deg.addColorStop(0.45, 'rgba(' + base + ',.22)');
+        deg.addColorStop(1, 'rgba(' + base + ',0)');
+        ctx.fillStyle = deg;
+        ctx.fillRect(x - r, y - r, r * 2, r * 2);
+      }
+    }
+  }
+
   Jouets.fluide = {
     cle: 'fluide',
     nom: 'Fluide',
     description: 'Fluide : le doigt traîne de la couleur, elle tourbillonne et s\u2019efface.',
     creer: creer,
-    vignette: vignette
+    vignette: vignette,
+    phrase: 'Faire tourbillonner des couleurs.',
+    image: image
   };
 })(window);

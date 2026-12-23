@@ -331,11 +331,40 @@
     }
   }
 
+  /* ---- L'image du menu ----
+     Un tas déjà versé, en bandes, et le filet qui tombe encore. Le hasard est
+     toujours le même : l'image ne change pas d'une ouverture à l'autre. */
+  function image(ctx, l, h, profil) {
+    var p = palette(profil), cote = 4, graine = 7;
+    function hasard() { graine = (graine * 16807) % 2147483647; return graine / 2147483647; }
+    function grain(x, y, rgb) {
+      ctx.fillStyle = 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')';
+      ctx.fillRect(x, y, cote, cote);
+    }
+    for (var x = 0; x < l; x += cote) {
+      /* Deux pentes qui se rejoignent, le grand tas sous le filet. */
+      var haut = Math.min(h * 0.40 + Math.abs(x - l * 0.40) * 0.62,
+                          h * 0.64 + Math.abs(x - l * 0.82) * 0.50) + hasard() * 7;
+      for (var y = Math.floor(haut / cote) * cote; y < h; y += cote) {
+        var bande = Math.floor((y - haut) / 44 + (hasard() < 0.14 ? 1 : 0));
+        grain(x, y, p[Math.max(0, bande) % p.length]);
+      }
+    }
+    for (var i = 0; i < 150; i++) {
+      var chute = hasard();
+      var ecart = (hasard() - 0.5) * (12 + 22 * chute);
+      grain(Math.round((l * 0.40 + ecart) / cote) * cote,
+            Math.round(chute * h * 0.40 / cote) * cote, p[0]);
+    }
+  }
+
   Jouets.sable = {
     cle: 'sable',
     nom: 'Sable',
     description: 'Sable : le doigt verse du sable, les grains tombent et s\u2019empilent.',
     creer: creer,
-    vignette: vignette
+    vignette: vignette,
+    phrase: 'Verser du sable du bout du doigt.',
+    image: image
   };
 })(window);
