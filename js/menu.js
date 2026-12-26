@@ -8,8 +8,8 @@
    Les images sont peintes par le code, avec la palette de chaque jeu : elles
    suivent donc la teinte et le confort visuel, et rien n'est téléchargé.
 
-   Pas de bouton « Écouter » ici, contrairement aux trois autres menus : tant
-   qu'on n'a pas allumé le son, Calm'On ne fait aucun bruit. */
+   Pas de bouton « Écouter » ici, contrairement aux trois autres menus :
+   Calm'On ne parle jamais. */
 (function (global) {
   'use strict';
 

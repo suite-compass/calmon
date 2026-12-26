@@ -597,9 +597,6 @@ button:disabled {opacity:.55;cursor:default}
 .panneau .aide {color:var(--ui-texte-doux);line-height:1.45}
 .confort .aide {margin-top:0}
 #etat-profil:empty {display:none}
-#verrouiller {width:100%}
-#deverrouiller {margin-top:18px}
-#protection h3 {margin:4px 0}
 .panneau-corps {scroll-padding-top:72px;overscroll-behavior:contain}
 [data-confort] .scene {transition:background-color .65s ease}
 @media (max-width:400px) {
@@ -684,3 +681,16 @@ button:disabled {opacity:.55;cursor:default}
 }
 /* L'en-tête des très petits écrans n'a que quelques pixels de marge. */
 @media (max-width: 370px), (max-height: 340px) { #btn-logo { margin: 0 -4px; padding: 0 3px; } }
+
+/* ---- L'en-tête, dans le même ordre que dans les autres applications ----
+   Com'Pass, À propos, le son, le thème, le plein écran, puis les réglages.
+   Sur un écran étroit, le logo suffit : le nom laisse la place aux boutons. */
+.suite-nav { gap: 6px; }
+.suite-nav .lien-compass { margin-left: 0; }
+@media (max-width: 760px) { .suite-nav .suite-info span { display: none; } .suite-nav .suite-info { padding: 0; } }
+@media (max-width: 560px) { .entete .suite-nav .lien-compass span { display: none; } .entete .suite-nav .lien-compass { padding: 0; } }
+@media (max-width: 440px) { .entete .suite-name span { display: none; } .suite-nav { gap: 4px; } }
+@media (max-width: 345px) { .suite-nav { gap: 2px; } #btn-plein { display: none; } }
+#btn-verrouiller { min-height: 44px; }
+#btn-logo { min-width: 44px; }
+@media (max-width: 370px) { #btn-logo { margin: 0; padding: 0 3px; } }

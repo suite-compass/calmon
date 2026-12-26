@@ -39,9 +39,13 @@
   // Conserver les préférences manuelles pendant que le mode les remplace.
   var manuel = {};
   var profil = {
-    confort: true, verrouille: false,
+    confort: true,
     intensite: 'moyen',
-    son: 'eteint',       /* éteint par défaut, toujours */
+    /* Allumé au départ, à la demande de Julien (26 décembre 2026). Il était
+       éteint jusque-là. « Doux », et jamais avant qu'on ait touché l'écran.
+       Un choix déjà enregistré l'emporte. */
+    son: 'doux',
+    sonAvant: 'doux',    /* ce que « Remettre le son » rend */
     vibration: false,    /* éteinte par défaut */
     couleurs: 'douces',
     teinte: 'toutes',
@@ -49,7 +53,27 @@
     vitesse: 1
   };
 
-  var auChangement = null;
+  var auChangement = null, haut = null;
+
+  /* Le verrou était rangé dans le profil avant le cadenas de l'en-tête : qui
+     avait verrouillé doit retrouver ses réglages verrouillés. */
+  var ancienVerrou = false;
+
+  function reglerSon(n) {
+    profil.son = n;
+    if (n !== 'eteint') profil.sonAvant = n;
+    Son.regler(n);
+    if (haut) haut.maj();
+  }
+
+  /* Le haut-parleur de l'en-tête. Au menu, rien ne se réveille : le jeu en
+     pause derrière ne doit pas se faire entendre. */
+  function couper(oui) {
+    reglerSon(oui ? 'eteint' : profil.sonAvant);
+    if (!oui && !Menu.ouvert()) Son.reveiller();
+    enregistrer();
+    if (auChangement) auChangement(profil);
+  }
 
   function mouvementReduit() {
     return !!(global.matchMedia &&
@@ -72,9 +96,10 @@
     var intensiteDefaut = mouvementReduit() ? 'lent' : 'moyen';
 
     profil.confort = garde.confort !== false;
-    profil.verrouille = garde.verrouille === true;
+    ancienVerrou = garde.verrouille === true;
     manuel.intensite = valide(garde.intensite, ['lent', 'moyen', 'vif'], intensiteDefaut);
-    profil.son       = valide(garde.son, ['eteint', 'doux', 'moyen'], 'eteint');
+    profil.son       = valide(garde.son, ['eteint', 'doux', 'moyen'], 'doux');
+    profil.sonAvant  = profil.son !== 'eteint' ? profil.son : valide(garde.sonAvant, ['doux', 'moyen'], 'doux');
     manuel.couleurs  = valide(garde.couleurs, ['douces', 'vives'], 'douces');
     profil.teinte    = valide(garde.teinte, Object.keys(FAMILLES), 'toutes');
     profil.ouverture = valide(garde.ouverture, ['menu', 'jeu'], 'menu');
@@ -91,14 +116,14 @@
     profil.couleurs = profil.confort ? 'douces' : manuel.couleurs;
     profil.vitesse = VITESSES[profil.intensite];
     document.documentElement.toggleAttribute('data-confort', profil.confort);
-    $('btn-theme').disabled = profil.verrouille;
   }
 
   function enregistrer() {
     var ok = Memoire.ecrireObjet('profil', {
-      confort: profil.confort, verrouille: profil.verrouille,
+      confort: profil.confort,
       intensite: manuel.intensite,
       son: profil.son,
+      sonAvant: profil.sonAvant,
       vibration: profil.vibration,
       couleurs: manuel.couleurs,
       teinte: profil.teinte,
@@ -180,12 +205,6 @@
   }
 
   function remplir() {
-    $('protection').hidden = !profil.verrouille;
-    $('options').hidden = profil.verrouille;
-    $('deverrouiller').hidden = false;
-    $('confirmation').hidden = true;
-    $('resume').textContent = (profil.confort ? 'Confort visuel activé' : 'Confort visuel désactivé')
-      + ' · Son ' + (profil.son === 'eteint' ? 'éteint' : profil.son) + '.';
     $('confort').checked = profil.confort;
     $('vitesse').hidden = $('saturation').hidden = profil.confort;
     $('btn-essai').disabled = profil.son === 'eteint';
@@ -206,7 +225,7 @@
 
   function surChangement(e) {
     var cible = e.target;
-    if (profil.verrouille || !cible || cible.tagName !== 'INPUT') return;
+    if (!cible || cible.tagName !== 'INPUT') return;
     if (cible.id === 'confort') {
       profil.confort = cible.checked;
     } else if (!cible.checked) {
@@ -214,11 +233,10 @@
     } else if (cible.name === 'intensite') {
       manuel.intensite = cible.value;
     } else if (cible.name === 'son') {
-      profil.son = cible.value;
+      reglerSon(cible.value);
       /* Le geste qui coche « doux » est lui-même le geste qui autorise le
          son : c'est le bon moment pour réveiller le contexte audio. */
       if (profil.son !== 'eteint') Son.reveiller();
-      Son.regler(profil.son);
     } else if (cible.name === 'vibration') {
       profil.vibration = (cible.value === 'oui');
       Son.reglerVibration(profil.vibration);
@@ -250,22 +268,12 @@
 
     var panneau = $('panneau-profil');
     panneau.addEventListener('change', surChangement);
-    function verrouiller(oui) {
-      profil.verrouille = oui;
-      appliquer();
-      remplir();
+    haut = Reperes.son({ coupe: function () { return profil.son === 'eteint'; }, changer: couper });
+    if (ancienVerrou) {
+      Memoire.ecrire('verrou', '1');
       enregistrer();
-      panneau.querySelector('.panneau-corps').scrollTop = 0;
-      $('btn-fermer-profil').focus();
     }
-    $('verrouiller').onclick = function () { verrouiller(true); };
-    $('deverrouiller').onclick = function () {
-      this.hidden = true;
-      $('confirmation').hidden = false;
-      $('annuler').focus();
-    };
-    $('annuler').onclick = function () { remplir(); $('deverrouiller').focus(); };
-    $('confirmer').onclick = function () { verrouiller(false); };
+    Reperes.verrou({ bouton: $('btn-profil'), cle: 'calmon.verrou' });
 
     $('btn-essai').addEventListener('click', function () {
       /* Si le son est éteint, l'essai ne doit pas le rallumer en douce : on

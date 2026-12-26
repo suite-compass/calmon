@@ -460,7 +460,7 @@
 
     var prochainTheme = 0;
     $('btn-theme').addEventListener('click', function () {
-      if (profil.verrouille || performance.now() < prochainTheme) return;
+      if (performance.now() < prochainTheme) return;
       prochainTheme = performance.now() + 1200;
       appliquerTheme(themeActuel() === 'clair' ? 'sombre' : 'clair');
     });

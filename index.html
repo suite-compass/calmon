@@ -29,8 +29,9 @@
      Même numéro sur la feuille de style et sur tous les scripts, en bas de
      page : à incrémenter partout d'un coup à chaque mise en ligne, comme
      dans Pictool, Com'On et Time'On. -->
-<link rel="stylesheet" href="css/app.css?v=10">
+<link rel="stylesheet" href="css/app.css?v=11">
 <link rel="stylesheet" href="suite.css?v=1">
+<link rel="stylesheet" href="reperes.css?v=1">
 </head>
 <body class="au-menu">
 <dialog class="suite-dialog" id="suite-about" aria-labelledby="suite-title">
@@ -46,7 +47,7 @@
 
   <!-- Com'Pass : l'accueil de la suite, d'où l'on atteint aussi les trois
        autres applications. Le title dit où le lien emmène. -->
-  <div class="suite-nav"><a class="lien-compass" href="https://suite-compass.github.io/" aria-label="Com’Pass, accueil des applications" title="Retour à Com’Pass"><svg class="app-logo" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><defs><linearGradient id="g-compass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A73A64"/><stop offset=".5" stop-color="#6B4FD0"/><stop offset="1" stop-color="#52C6EA"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g-compass)"/><path d="M11.5 22.3 L9 28.8 L16.3 23.4 Z" fill="#fff"/><circle cx="16" cy="14.8" r="9.3" fill="#fff"/><path d="M20.24 10.56 L17.48 16.28 L14.52 13.32 Z" fill="#ED8B00"/><path d="M11.76 19.04 L17.48 16.28 L14.52 13.32 Z" fill="#1C9C4D"/></svg><span>Com’Pass</span></a><button type="button" class="suite-info" id="suite-info" aria-haspopup="dialog" aria-controls="suite-about" aria-label="À propos" title="À propos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v.3M10 11h2v6m-2 0h4"/></svg><span>À propos</span></button><button type="button" class="btn-entete" id="btn-theme" aria-label="Passer en thème clair">
+  <div class="suite-nav"><a class="lien-compass" href="https://suite-compass.github.io/" aria-label="Com’Pass, accueil des applications" title="Retour à Com’Pass"><svg class="app-logo" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><defs><linearGradient id="g-compass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A73A64"/><stop offset=".5" stop-color="#6B4FD0"/><stop offset="1" stop-color="#52C6EA"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g-compass)"/><path d="M11.5 22.3 L9 28.8 L16.3 23.4 Z" fill="#fff"/><circle cx="16" cy="14.8" r="9.3" fill="#fff"/><path d="M20.24 10.56 L17.48 16.28 L14.52 13.32 Z" fill="#ED8B00"/><path d="M11.76 19.04 L17.48 16.28 L14.52 13.32 Z" fill="#1C9C4D"/></svg><span>Com’Pass</span></a><button type="button" class="suite-info" id="suite-info" aria-haspopup="dialog" aria-controls="suite-about" aria-label="À propos" title="À propos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v.3M10 11h2v6m-2 0h4"/></svg><span>À propos</span></button><button type="button" class="btn-entete a-verrouiller" id="btn-theme" aria-label="Passer en thème clair">
     <svg id="icone-soleil" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false">
       <circle cx="12" cy="12" r="4.6" fill="currentColor"/>
       <path d="M12 1.6v3.1M12 19.3v3.1M1.6 12h3.1M19.3 12h3.1M4.7 4.7l2.2 2.2M17.1 17.1l2.2 2.2M19.3 4.7l-2.2 2.2M6.9 17.1l-2.2 2.2"
@@ -55,7 +56,7 @@
     <svg id="icone-lune" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false" hidden>
       <path d="M20.5 15.2A9 9 0 0 1 8.8 3.5a9 9 0 1 0 11.7 11.7Z" fill="currentColor"/>
     </svg>
-  </button></div>
+  </button>
 
 
 
@@ -63,7 +64,7 @@
        effet. Sur iPhone, document.fullscreenEnabled renvoie false — Safari
        n'y autorise le plein écran que pour les vidéos. Le chemin de
        remplacement y est « ajouter à l'écran d'accueil ». -->
-  <button type="button" class="btn-entete" id="btn-plein" aria-label="Plein écran" hidden>
+  <button type="button" class="repere-bouton" id="btn-plein" aria-label="Plein écran" hidden>
     <svg id="icone-plein" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false">
       <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"
             fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -75,16 +76,7 @@
   </button>
 
   <!-- Accès au profil sensoriel : discret, mais jamais sous 24 × 24 px. -->
-  <button type="button" class="btn-entete" id="btn-profil" aria-label="Réglages">
-    <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false">
-      <!-- Des curseurs de réglage, pas une roue dentée : à côté du soleil du
-           bouton de thème, une roue dentée se confond avec lui à cette taille. -->
-      <path d="M3.4 7.5h8.2M16.8 7.5h3.8M3.4 16.5h3.8M12.4 16.5h8.2"
-            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="14.2" cy="7.5" r="2.6" fill="currentColor"/>
-      <circle cx="9.8" cy="16.5" r="2.6" fill="currentColor"/>
-    </svg>
-  </button>
+  <button type="button" class="repere-bouton" id="btn-profil" aria-haspopup="dialog" aria-label="Réglages" title="Réglages"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 7.5h8.2M16.8 7.5h3.8M3.4 16.5h3.8M12.4 16.5h8.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="14.2" cy="7.5" r="2.6" fill="currentColor"/><circle cx="9.8" cy="16.5" r="2.6" fill="currentColor"/></svg></button></div>
 </header>
 
 <!-- ===== Le sélecteur de jouets =====
@@ -129,17 +121,13 @@
       <button id="btn-fermer-profil" type="button" class="btn">Fermer</button>
     </div>
     <p id="etat-profil" role="status"></p>
-    <section id="protection" hidden>
-      <h3>Réglages verrouillés</h3>
-      <p class="aide" id="resume"></p>
-      <button type="button" class="btn" id="deverrouiller">Déverrouiller</button>
-      <div id="confirmation" hidden>
-        <p>Autoriser les modifications ?</p>
-        <button type="button" class="btn" id="annuler">Annuler</button>
-        <button type="button" class="btn" id="confirmer">Confirmer</button>
-      </div>
-    </section>
     <div id="options">
+    <fieldset class="groupe">
+      <legend>Verrou</legend>
+      <button type="button" class="btn" id="btn-verrouiller"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 11V7.8a4 4 0 0 1 8 0V11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="5" y="11" width="14" height="9.5" rx="2.5" fill="currentColor"/></svg>Verrouiller</button>
+      <p class="aide">Pour laisser quelqu’un jouer seul. Les réglages, le thème et les liens vers les autres pages se cachent. Les cinq jeux et le son restent accessibles. Pour déverrouiller, garde le doigt sur le cadenas, en haut.</p>
+    </fieldset>
+
     <div class="confort">
       <label for="confort">Confort visuel
         <input id="confort" type="checkbox" role="switch" aria-describedby="aide-confort">
@@ -191,6 +179,7 @@
         </button>
       </div>
       <p class="aide">
+        Le son est « doux » au départ. Le haut-parleur, en haut, le coupe d’un geste.
         Vérifie le volume de l’appareil avant l’essai, surtout au casque.
       </p>
     </fieldset>
@@ -278,22 +267,21 @@
       <p class="aide">« Le dernier jeu » s’ouvre directement, sans rien à choisir. Touche le logo Calm’On pour revenir au menu.</p>
     </fieldset>
 
-    <button class="btn" type="button" id="verrouiller">Verrouiller les réglages</button>
-    <p class="aide">Le verrouillage empêche les changements accidentels de réglages et de thème. Les cinq jeux restent accessibles.</p>
     <p class="note">Le confort visuel ne garantit pas l’absence de risque en cas de photosensibilité.</p>
     </div>
   </div>
 </dialog>
 
+<script src="js/reperes.js?v=1"></script>
 <script src="js/memoire.js?v=9"></script>
-<script src="js/son.js?v=9"></script>
-<script src="js/profil.js?v=10"></script>
+<script src="js/son.js?v=10"></script>
+<script src="js/profil.js?v=11"></script>
 <script src="js/sable.js?v=10"></script>
 <script src="js/bulles.js?v=10"></script>
 <script src="js/fluide.js?v=10"></script>
 <script src="js/nature.js?v=10"></script>
-<script src="js/menu.js?v=1"></script>
-<script src="js/app.js?v=11"></script>
+<script src="js/menu.js?v=2"></script>
+<script src="js/app.js?v=12"></script>
 <script>
 (function () {
   const panel = document.getElementById('suite-about');

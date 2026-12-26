@@ -73,11 +73,12 @@ Un seul panneau commande les cinq jeux. Ouvrir les réglages met le jeu en pause
 
 **Confort visuel** est actif par défaut, y compris au premier lancement après la mise à jour. La vitesse lente et les couleurs douces remplacent temporairement les deux commandes manuelles. Désactiver le mode rétablit les préférences précédentes. La teinte, le son et le retour tactile restent indépendants. Vérifier ces deux derniers réglages avant de confier l’appareil.
 
-**Verrouiller les réglages** bloque les modifications du profil et du thème. Pour y accéder de nouveau, choisir « Déverrouiller », puis « Confirmer ». Cette protection contre les gestes involontaires est mémorisée si le navigateur autorise le stockage local. Les jeux restent accessibles.
+**Verrouiller** cache les réglages, le thème et les liens vers les autres pages. Le bouton des réglages devient un cadenas : garder le doigt dessus déverrouille. Cette protection contre les gestes involontaires est mémorisée si le navigateur autorise le stockage local. Les jeux et le son restent accessibles.
 
 - **Intensité** — lent, moyen, vif. C'est le réglage le plus important : le
   même jouet à demi-vitesse est une autre expérience.
-- **Son** — **éteint par défaut**, puis doux ou moyen. Avec un bouton d'essai :
+- **Son** — éteint, doux ou moyen. **Doux au départ** ; le haut-parleur, en haut
+  de l'écran, le coupe ou le remet d'un geste. Un choix déjà fait est gardé. Avec un bouton d'essai :
   on règle le niveau avant de tendre l'appareil, jamais pendant.
 - **Vibration** — désactivée par défaut. Sur les appareils tactiles compatibles, le contact ou une bulle déclenche une impulsion, espacée de la précédente de 160 ms au minimum.
 - **Couleurs** — douces ou vives.
@@ -106,7 +107,8 @@ Ces choix réduisent les sollicitations visuelles. Ils ne constituent ni un test
   filtre passe-bas, et une légère variation de hauteur à chaque déclenchement.
   Le réglage « moyen » est un cran **sous** ce plafond.
 - **Aucun son au chargement de la page**, et aucun son soudain en cours de
-  route. Le contexte audio n'est même pas créé tant que le son est éteint.
+  route. Le contexte audio n'est même pas créé tant que l'écran n'a pas été
+  touché.
 - **`prefers-reduced-motion`** fait démarrer le profil sur « lent » au lieu de
   désactiver les jouets : toute l'application est mouvement, la préférence ne
   peut pas vouloir dire « enlève le mouvement ». Elle coupe en revanche les
@@ -115,8 +117,8 @@ Ces choix réduisent les sollicitations visuelles. Ils ne constituent ni un test
 **Et la limite qu'il faut dire honnêtement :** une page web ne commande pas le
 volume de l'appareil. Le plafond borne le **signal**, pas le niveau sonore à
 l'oreille — casque branché et téléphone à fond, « doux » peut rester fort.
-C'est une précaution réelle, **pas une garantie**. D'où le bouton d'essai, et
-d'où le son éteint par défaut.
+C'est une précaution réelle, **pas une garantie**. D'où le bouton d'essai, le
+départ sur « doux », et le haut-parleur toujours à portée.
 
 ## Vie privée
 
@@ -181,8 +183,9 @@ Sur iPhone compatible, active « Retour tactile · Ondes » et touche directemen
 | `index.html` | l'en-tête, le sélecteur, le canvas et le panneau de réglages |
 | `css/app.css` | la feuille de style, thème sombre d'abord |
 | `js/memoire.js` | ce qui est gardé sur l'appareil, et rien ailleurs |
+| `reperes.css`, `js/reperes.js` | le haut-parleur, le cadenas et la main, identiques dans la suite |
 | `js/son.js` | le son et la vibration, et les plafonds qui les bornent |
-| `js/profil.js` | le profil commun et son verrouillage |
+| `js/profil.js` | le profil commun |
 | `js/nature.js` | Ondes et Jardin |
 | `js/sable.js` | le sable qui tombe et s'empile |
 | `js/bulles.js` | la plaque de bulles |

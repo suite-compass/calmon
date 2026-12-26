@@ -25,7 +25,8 @@
    Et la limite qu'il faut dire honnêtement : une page web ne commande pas le
    volume de l'appareil. Le plafond borne le signal, pas le niveau à
    l'oreille. C'est une précaution réelle, pas une garantie — d'où le bouton
-   d'essai, et d'où le son éteint par défaut. */
+   d'essai, le départ sur « doux », et le haut-parleur de l'en-tête qui coupe
+   tout d'un geste. */
 (function (global) {
   'use strict';
 
