@@ -684,13 +684,25 @@ button:disabled {opacity:.55;cursor:default}
 
 /* ---- L'en-tête, dans le même ordre que dans les autres applications ----
    Com'Pass, À propos, le son, le thème, le plein écran, puis les réglages.
-   Sur un écran étroit, le logo suffit : le nom laisse la place aux boutons. */
+   Le nom reste toujours affiché, comme dans toute la suite. */
 .suite-nav { gap: 6px; }
 .suite-nav .lien-compass { margin-left: 0; }
 @media (max-width: 760px) { .suite-nav .suite-info span { display: none; } .suite-nav .suite-info { padding: 0; } }
 @media (max-width: 560px) { .entete .suite-nav .lien-compass span { display: none; } .entete .suite-nav .lien-compass { padding: 0; } }
-@media (max-width: 440px) { .entete .suite-name span { display: none; } .suite-nav { gap: 4px; } }
-@media (max-width: 345px) { .suite-nav { gap: 2px; } #btn-plein { display: none; } }
+@media (max-width: 440px) { .suite-nav { gap: 4px; } }
+@media (max-width: 359px) { .entete .suite-nav { gap: 2px; } }
+@media (max-width: 345px) { #btn-plein { display: none; } }
 #btn-verrouiller { min-height: 44px; }
 #btn-logo { min-width: 44px; }
+@media (max-width: 370px) { .entete #btn-logo { font-size: 16px; } }
+/* Le bouton plein écran, absent sur iPhone, prend la place du nom sur un
+   téléphone étroit. Le nom passe alors sous le logo. */
+@media (max-width: 411px) {
+  .entete:has(#btn-plein:not([hidden])) #btn-logo { flex-direction: column; justify-content: center; gap: 2px; font-size: 15px; line-height: 1; }
+  .entete:has(#btn-plein:not([hidden])) #btn-logo .app-logo { width: 24px; height: 24px; }
+}
+@media (max-width: 345px) {
+  .entete #btn-logo { flex-direction: column; justify-content: center; gap: 2px; font-size: 15px; line-height: 1; }
+  .entete #btn-logo .app-logo { width: 24px; height: 24px; }
+}
 @media (max-width: 370px) { #btn-logo { margin: 0; padding: 0 3px; } }
