@@ -200,6 +200,7 @@
   function versMenu() {
     auMenu = true;
     pause(true);
+    return cleCourante;
   }
 
   function entrer(cle) {

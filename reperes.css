@@ -38,3 +38,14 @@
 .repere-carte.blanche { background: rgba(255, 255, 255, .9); border: 3px dashed #51637A; border-radius: 14px; }
 .repere-trajet { height: 0; border-top: 5px dotted #51637A; transform-origin: 0 50%; }
 @media print { .repere-bulle, .repere-geste { display: none; } }
+
+/* Le bouton de lecture appartient à la carte, le bouton Son à l’en-tête. */
+#menu-cartes .haut-parleur svg {
+  width: 32px; height: 32px; padding: 4px; box-sizing: border-box;
+  background: var(--ui-bouton); color: var(--ui-texte); border-radius: 50%;
+}
+.repere-reprise {
+  justify-self: start; padding: 2px 9px; border-radius: 9px;
+  background: var(--ui-choisi); color: var(--ui-sur-choisi, var(--plateau));
+  font-size: 15px; font-weight: 700; line-height: 1.3;
+}

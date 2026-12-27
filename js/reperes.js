@@ -224,9 +224,9 @@
     /* Le bout du doigt, et non le milieu de la main, touche la cible. */
     const doigt = (p, e) => 'translate(' + (p.x - 22) + 'px,' + (p.y - 4) + 'px) scale(' + (e || 1) + ')';
 
-    function passer(i) {
+    function passer() {
       if (enCours !== g) return;
-      const depart = departs[i % departs.length];
+      const depart = departs[0];
       if (!depart.isConnected || (vers && !vers.isConnected)) { arreter(); return; }
       const a = milieu(depart), b = vers ? milieu(vers) : a;
       if (!a.l || !b.l) { arreter(); return; }
@@ -271,9 +271,9 @@
       ]);
       /* Une minuterie, et non la fin de l'animation : dans un onglet caché,
          elle ne viendrait pas. */
-      g.minuteur = setTimeout(() => { if (i < 1) passer(i + 1); else arreter(); }, duree + 150);
+      g.minuteur = setTimeout(arreter, duree);
     }
-    g.minuteur = setTimeout(() => passer(0), attente === undefined ? 900 : attente);
+    g.minuteur = setTimeout(passer, attente === undefined ? 900 : attente);
   }
 
   ['pointerdown', 'click', 'keydown', 'wheel'].forEach(t => D.addEventListener(t, arreter, { capture: true, passive: true }));
@@ -284,5 +284,19 @@
     if (audio && audio.state === 'running') audio.suspend();
   });
 
-  global.Reperes = { son, verrou, geste, arreterGeste: arreter, tinter, amorcer: reveiller, dire, icones: { son: SON, muet: MUET, cadenas: CADENAS } };
+  /* Le menu peut être reconstruit ou réutilisé. Un seul jeu est en pause. */
+  function reprise(cle) {
+    D.querySelectorAll('#menu-cartes .menu-ouvrir').forEach(b => {
+      const t = b.querySelector('.menu-textes');
+      t.querySelector('.repere-reprise')?.remove();
+      if (cle && b.dataset.cle === cle) {
+        const indication = D.createElement('span');
+        indication.className = 'repere-reprise';
+        indication.textContent = 'Reprendre';
+        t.append(indication);
+      }
+    });
+  }
+
+  global.Reperes = { reprise, son, verrou, geste, arreterGeste: arreter, tinter, amorcer: reveiller, dire, icones: { son: SON, muet: MUET, cadenas: CADENAS } };
 })(window);
